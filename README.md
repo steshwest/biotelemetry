@@ -4,6 +4,8 @@ A local-network telemedicine and biotelemetry system developed across progressiv
 
 System Architecture
 
+![System Architecture](biotelemetry2/architecture.PNG)
+
 
 Key Capabilities (biotelemetry2 & telemed_app)
 
