@@ -1,4 +1,8 @@
 Biotelemetry & Telemedicine Web Application
+![Python](https://shields.io)
+![FastAPI](https://shields.io)
+![Docker](https://shields.io)
+
 
 A local-network telemedicine and biotelemetry system developed across progressive lab stages, featuring bidirectional audio/video consultation, real-time facial tracking, speech-to-text transcription, and local AI-powered personal data (PII) redaction.
 
