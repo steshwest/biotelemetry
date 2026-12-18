@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # Наш сервер-оркестратор
+  orchestrator:
+    image: python:3.10-slim
+    container_name: telemed_server
+    volumes:
+      - ./server:/app
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt && python main.py"
+    ports:
+      - "8000:8000"
+    restart: always
+
+  # Для простоты фронтенд мы просто откроем файлом, 
+  # но если захочешь, позже обернем его в Nginx.

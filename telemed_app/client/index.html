@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telemed Call</title>
+    <style>
+        video { width: 300px; background: #222; margin: 10px; border-radius: 10px; }
+        body { font-family: sans-serif; text-align: center; background: #f0f2f5; }
+    </style>
+</head>
+<body>
+    <h1>Телемедицина: Видеосвязь</h1>
+    <div>
+        <input type="text" id="roomInput" placeholder="Введите ID комнаты">
+        <button onclick="joinRoom()">Войти в комнату</button>
+    </div>
+    <br>
+    <video id="localVideo" autoplay playsinline muted></video>
+    <video id="remoteVideo" autoplay playsinline></video>
+
+    <script>
+        let localStream;
+        let peerConnection;
+        let socket;
+
+        const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+        async function joinRoom() {
+            const room_id = document.getElementById('roomInput').value;
+            if (!room_id) return alert("Введите ID комнаты!");
+
+            // 1. Захватываем видео и аудио с устройства
+            localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            document.getElementById('localVideo').srcObject = localStream;
+
+            // 2. Подключаемся к нашему серверу-оркестратору через WebSocket
+            socket = new WebSocket(`ws://localhost:8000/ws/${room_id}`);
+
+            socket.onmessage = async (event) => {
+                const data = event.data;
+
+                if (data === "ROOM_FULL") {
+                    alert("Комната занята!");
+                    return;
+                }
+
+                // Если пришел SDP-оффер (предложение о связи)
+                if (data.startsWith("OFFER")) {
+                    const offer = JSON.parse(data.substring(5));
+                    await createPeerConnection();
+                    await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+                    const answer = await peerConnection.createAnswer();
+                    await peerConnection.setLocalDescription(answer);
+                    socket.send("ANSWER" + JSON.stringify(answer));
+                } 
+                // Если пришел SDP-ответ
+                else if (data.startsWith("ANSWER")) {
+                    const answer = JSON.parse(data.substring(6));
+                    await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+                } 
+                // Если пришел ICE-кандидат (данные о сети)
+                else if (data.startsWith("CANDIDATE")) {
+                    const candidate = JSON.parse(data.substring(9));
+                    await peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+                }
+            };
+
+            // 3. Инициализируем связь
+            await createPeerConnection();
+            const offer = await peerConnection.createOffer();
+            await peerConnection.setLocalDescription(offer);
+            socket.send("OFFER" + JSON.stringify(offer));
+        }
+
+        async function createPeerConnection() {
+            peerConnection = new RTCPeerConnection(config);
+            
+            // Добавляем наши потоки (камера и микрофон) в соединение
+            localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+            // Когда получаем поток от другого человека — выводим его на экран
+            peerConnection.ontrack = (event) => {
+                document.getElementById('remoteVideo').srcObject = event.streams[0];
+            };
+
+            // Отправляем данные о сети (ICE candidates) через сервер
+            peerConnection.onicecandidate = (event) => {
+                if (event.candidate) {
+                    socket.send("CANDIDATE" + JSON.stringify(event.candidate));
+                }
+            };
+        }
+    </script>
+</body>
+</html>
