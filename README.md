@@ -35,8 +35,11 @@ Startup Sequence
 
 Because the signaling, video, audio, and client modules run as coordinated local services, launch them in the following order across separate terminal windows:
 1. Start the Signaling / Room Server:
-bash
+
+```bash
 uvicorn server:app --reload
+```
+
 Use code with caution.
 (Check the terminal output for the active local port, e.g., http://127.0.0.1:8000.)
 2. Create a Consultation Room (room_ID):
@@ -44,14 +47,20 @@ Use code with caution.
 	• Use the interactive API endpoint to register/enter two user_IDs and generate a shared room_ID. Copy this room_ID.
 3. Start the Video Server:
 	• Open a new Command Prompt (cmd) window in biotelemetry2/ and run:
-    bash
+
+```bash
 python video_server.py
+```
+
 Use code with caution.
 	• When prompted, authorize the session using the room_ID generated in Step 2.
 4. Start the Audio & AI Transcription Server:
 	• Open another Command Prompt (cmd) window in biotelemetry2/ and run:
-    bash
+    
+```bash
 python audio_server.py
+```
+
 Use code with caution.
 	• Authorize the session using the same room_ID. (Ensure Ollama with phi3 is active in the background for PII filtering.)
 5. Launch Participant Client(s):
@@ -62,11 +71,17 @@ How to Run telemed_app (Docker Version)
 
 The latest containerized web version lives in telemed_app/.
 1. Navigate to the telemed_app folder:
-bash
+
+```bash
 cd telemed_app
+```
+
 Use code with caution.
 2. Build and launch the containers:
-bash
+
+```bash
 docker-compose up --build
+```
+
 Use code with caution.
 3. Open your browser and visit http://localhost:<PORT> (check docker-compose.yml or terminal logs for the mapped port).
