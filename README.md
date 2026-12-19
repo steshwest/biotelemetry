@@ -45,7 +45,7 @@ uvicorn server:app --reload
 ```
 
 **Use code with caution.**
-(Check the terminal output for the active local port, e.g., http://127.0.0.1:8000.)
+- (Check the terminal output for the active local port, e.g., http://127.0.0.1:8000.)
 2. Create a Consultation Room (room_ID):
 	- Open a new browser tab (Incognito recommended to avoid cached sessions) and navigate to http://localhost:<PORT>/docs (e.g., http://localhost:8000/docs).
 	- Use the interactive API endpoint to register/enter two user_IDs and generate a shared room_ID. Copy this room_ID.
@@ -66,7 +66,7 @@ python audio_server.py
 ```
 
 **Use code with caution.**
-	- Authorize the session using the same room_ID. (Ensure Ollama with phi3 is active in the background for PII filtering.)
+- Authorize the session using the same room_ID. (Ensure Ollama with phi3 is active in the background for PII filtering.)
 5. Launch Participant Client(s):
 	- Open one or two additional terminal windows and launch the client script(s) (e.g., python client_1.py / python client_2.py).
 	- Enter the shared room_ID and one of the two user_IDs registered in Step 2 to join the call.
