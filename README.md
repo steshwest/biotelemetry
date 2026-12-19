@@ -1,4 +1,5 @@
-Biotelemetry & Telemedicine Web Application
+# Biotelemetry & Telemedicine Web Application
+
 ![Python](https://shields.io)
 ![FastAPI](https://shields.io)
 ![Docker](https://shields.io)
@@ -6,18 +7,18 @@ Biotelemetry & Telemedicine Web Application
 
 A local-network telemedicine and biotelemetry system developed across progressive lab stages, featuring bidirectional audio/video consultation, real-time facial tracking, speech-to-text transcription, and local AI-powered personal data (PII) redaction.
 
-**System Architecture**
+## System Architecture
 
 ![System Architecture](biotelemetry2/architecture.PNG)
 
 
-**Key Capabilities (biotelemetry2 & telemed_app)**
+## Key Capabilities (biotelemetry2 & telemed_app)
 
 - Room & Session Management (server.py): FastAPI signaling/coordination server that pairs two user_IDs into a shared consultation session (room_ID).
 - Bidirectional Video & Face Tracking (video_server.py): Streams real-time video between both participants while running local computer-vision face detection (blaze_face_short_range.tflite), drawing a green bounding-box overlay for both parties.
 - Bidirectional Audio & Privacy-Preserving Transcription (audio_server.py): Streams two-way audio, transcribes speech in real time using Whisper, and passes transcripts through a local Ollama (phi3) LLM agent to automatically filter out sensitive personal identifiable information (names, locations, phone numbers).
 
-**Repository Structure**
+## Repository Structure
 
 This repository captures the chronological progression across three development stages:
 1. biotelemetry/ — Client-Server Chatbot (Lab 1)
@@ -27,15 +28,15 @@ This repository captures the chronological progression across three development 
 3. telemed_app/ — Dockerized Web Application (Latest Stage)
 	- Containerized web interface and backend configuration built to run over a local network using Docker Compose.
 
-**How to Run biotelemetry2 (Windows Step-by-Step Sequence)**
+# How to Run biotelemetry2 (Windows Step-by-Step Sequence)
 
 
-**Prerequisites**
+## Prerequisites
 
 - Python 3.10+ with dependencies installed (pip install -r requirements.txt).
 - Ollama installed and running locally with the phi3 model pulled (ollama pull phi3).
 
-**Startup Sequence**
+## Startup Sequence
 
 Because the signaling, video, audio, and client modules run as coordinated local services, launch them in the following order across separate terminal windows:
 1. Start the Signaling / Room Server:
@@ -71,7 +72,7 @@ python audio_server.py
 	- Open one or two additional terminal windows and launch the client script(s) (e.g., python client_1.py / python client_2.py).
 	- Enter the shared room_ID and one of the two user_IDs registered in Step 2 to join the call.
 
-**How to Run telemed_app (Docker Version)**
+# How to Run telemed_app (Docker Version)
 
 The latest containerized web version lives in telemed_app/.
 1. Navigate to the telemed_app folder:
